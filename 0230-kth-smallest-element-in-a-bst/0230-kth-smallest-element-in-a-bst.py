@@ -11,15 +11,16 @@ class Solution:
             return 0
 
         heap = []
-        def inorder(root):
+        def preorder(root):
             if root:
-                inorder(root.left)
+                
                 heapq.heappush(heap,-root.val)
                 if len(heap) > k:
                     heapq.heappop(heap)
-                inorder(root.right)
+                preorder(root.left)
+                preorder(root.right)
 
-        inorder(root)
+        preorder(root)
         return -heap[0]
 
          
