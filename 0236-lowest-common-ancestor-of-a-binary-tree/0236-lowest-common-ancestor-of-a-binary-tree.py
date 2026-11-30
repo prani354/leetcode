@@ -7,14 +7,14 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
-        if not root: return None
-
-        if root == p or root == q: return root
+        
+        if not root or root == p or q == root:
+            return root
 
         left_tree = self.lowestCommonAncestor(root.left,p,q)
         right_tree = self.lowestCommonAncestor(root.right,p,q)
-
-        if left_tree is None: return right_tree
-        elif right_tree is None: return left_tree
-        else : return root
+        
+        if not left_tree: return right_tree
+        elif not right_tree: return left_tree
+        else: return root
 
