@@ -4,22 +4,36 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
-from collections import deque,defaultdict
-class Solution:
-    def __init__(self):
-            self.a = {}
-            
-    def trav(self, root, v, h):
-        if root:
-            self.trav(root.left, v - 1, h + 1)
-            if v not in self.a:
-                self.a[v] = []
-            self.a[v].append((h, v, root.val))
-            self.trav(root.right, v + 1, h + 1)
 
+class Solution:
 
     def verticalTraversal(self, root: TreeNode | None) -> list[list[int]]:
-        self.trav(root, 0, 0)
-        return [[node[2] for node in sorted(self.a[key])] for key in sorted(self.a)]
+        nodes = []
+
+        def dfs(node,row,col):
+            if not node:
+                return
+
+            nodes.append((col,row,node.val))
+
+            dfs(node.left,row+1,col-1)
+            dfs(node.right,row+1,col+1)
+
+        dfs(root,0,0)
+
+        nodes.sort()
+
+        res = []
+        prev_col = float('-inf')
+
+        for col,row,value in nodes:
+            if col != prev_col:
+                res.append([])
+                prev_col = col
+
+            res[-1].append(value)
+
+        return res
+
 
     
